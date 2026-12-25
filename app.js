@@ -29,7 +29,7 @@ const VARS = [
 
 const FAMS = {
   'Schrifted Sans':  { ff: 'var(--font-sans)', specClass: 'spec-sans', tags: ['Sans', 'Compact', 'Variable', 'Cyrillic'], desc: 'A rational Swiss-inspired sans with optical Compact widths and crisp geometry. Built for editorial systems, branding and digital interfaces.', stylesCount: '32 + 2 variable', released: 'November 2024' },
-  'Ritam Sans':      { ff: 'var(--font-ritam)', specClass: 'spec-sans', tags: ['Sans', 'Variable', 'Cyrillic'], desc: 'A neo-grotesque with human details: fluid curves and open shapes. Works for brands, editorial and interfaces.', stylesCount: '32 + 2 variable', released: 'November 2024' },
+  'Ritam Sans':      { ff: 'var(--font-ritam)', specClass: 'spec-ritam', tags: ['Sans', 'Variable', 'Cyrillic'], desc: 'A neo-grotesque with human details: fluid curves and open shapes. Works for brands, editorial and interfaces.', stylesCount: '32 + 2 variable', released: 'November 2024' },
   'Schrifted Serif': { ff: 'var(--font-serif-d)', specClass: 'spec-serif', tags: ['Serif', 'Text & Display', 'Cyrillic'], desc: 'Sharp-cut contemporary editorial serif with Text, Subhead and Display optical sizes. Pairs naturally with Schrifted Sans.', stylesCount: '32 + 2 variable', released: 'May 2024' },
   'Schrifted Round': { ff: "'Nunito', var(--font-sans)", specClass: 'spec-round', tags: ['Rounded', 'Friendly', 'Cyrillic'], desc: 'Soft terminal geometry built on the Schrifted Sans skeleton for packaging, consumer brands and warm interfaces.', stylesCount: '24 + 2 variable', released: 'September 2024' },
   'Royalbrick':      { ff: "'Big Shoulders Display', var(--font-sans)", specClass: 'spec-royal', tags: ['Display', 'Condensed', 'Poster'], desc: 'High-impact architectural condensed display typeface engineered for posters, headlines and bold identities.', stylesCount: '16 + 1 variable', released: 'March 2024' },
@@ -106,7 +106,7 @@ const TIERS = {
 };
 
 const LICENSE_DEFS = [
-  { id: 'desktop', name: 'Desktop', desc: 'Print, packaging, presentations and static graphics', hasTerm: true },
+  { id: 'desktop', name: 'Desktop', desc: 'Print, packaging, presentations and static graphics', hasTerm: false },
   { id: 'web',     name: 'Web',     desc: 'Websites and browser-based experiences', hasTerm: true },
   { id: 'app',     name: 'App',     desc: 'Fonts embedded in applications and software', hasTerm: true },
   { id: 'logo',    name: 'Logo',    desc: 'Logos, wordmarks and brand marks', hasTerm: false },
@@ -769,7 +769,7 @@ function renderQuiz() {
 
   if (cur === 'use') {
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">WHERE WILL YOU USE THE FONT?</h2>
+      <h2 class="modal-title" id="quizModalHeading">Where will you use the font?</h2>
       <div class="quiz-opts">
         ${[['desktop', 'Desktop'], ['web', 'Websites'], ['app', 'Apps'], ['logo', 'Logo']]
           .map(([k, lbl]) => `<button type="button" class="quiz-opt ${state.qUse[k] ? 'is-selected' : ''}" data-quse="${k}">${lbl}</button>`)
@@ -781,8 +781,8 @@ function renderQuiz() {
     });
   } else if (cur === 'team') {
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">HOW MANY PEOPLE ON COMPUTERS?</h2>
-      <p class="modal-subtitle">Count everyone who will install it in Figma, Adobe apps or Office.</p>
+      <h2 class="modal-title" id="quizModalHeading">How many people will use the font on their computers?</h2>
+      <p class="modal-subtitle">For the Desktop license. Count everyone who will install it to work in Figma, Adobe apps or Office.</p>
       <div class="quiz-opts">
         ${['Just me', '2–5', '6–10', '11–25', '26–50', '51–100']
           .map((lbl, i) => `<button type="button" class="quiz-opt ${state.qTeam === i ? 'is-selected' : ''}" data-qval="${i}">${lbl}</button>`)
@@ -794,7 +794,7 @@ function renderQuiz() {
     });
   } else if (cur === 'web') {
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">WEBSITE TRAFFIC PER MONTH</h2>
+      <h2 class="modal-title" id="quizModalHeading">Website traffic per month</h2>
       <div class="quiz-opts">
         ${['Up to 25k', 'Up to 100k', 'Up to 250k', 'Up to 500k', 'Up to 1M']
           .map((lbl, i) => `<button type="button" class="quiz-opt ${state.qWeb === i + 1 ? 'is-selected' : ''}" data-qval="${i + 1}">${lbl}</button>`)
@@ -806,7 +806,7 @@ function renderQuiz() {
     });
   } else if (cur === 'app') {
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">APP USERS PER MONTH (MAU)</h2>
+      <h2 class="modal-title" id="quizModalHeading">App users per month</h2>
       <div class="quiz-opts">
         ${['Up to 2,500', 'Up to 10,000', 'Up to 50,000', 'Up to 250,000', 'Up to 1M']
           .map((lbl, i) => `<button type="button" class="quiz-opt ${state.qApp === i + 1 ? 'is-selected' : ''}" data-qval="${i + 1}">${lbl}</button>`)
@@ -818,7 +818,7 @@ function renderQuiz() {
     });
   } else if (cur === 'logo') {
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">HOW BIG IS THE COMPANY?</h2>
+      <h2 class="modal-title" id="quizModalHeading">How big is the company?</h2>
       <div class="quiz-opts">
         ${['Up to 5', 'Up to 25', 'Up to 50', 'Up to 100']
           .map((lbl, i) => `<button type="button" class="quiz-opt ${state.qLogo === i + 1 ? 'is-selected' : ''}" data-qval="${i + 1}">${lbl}</button>`)
@@ -835,7 +835,7 @@ function renderQuiz() {
     if (state.qUse.app) rows.push(['App', TIERS.app[state.qApp][0]]);
     if (state.qUse.logo) rows.push(['Logo', TIERS.logo[state.qLogo][0]]);
     body.innerHTML = `
-      <h2 class="modal-title" id="quizModalHeading">YOU NEED</h2>
+      <h2 class="modal-title" id="quizModalHeading">You need</h2>
       <div class="quiz-results">
         ${rows.map(([n, t]) => `<div class="quiz-res-row"><strong>${n}</strong><span>${t}</span></div>`).join('')}
       </div>
@@ -1197,7 +1197,7 @@ function renderBuy(curCalc, allCalcs) {
   document.getElementById('pair-title').textContent = state.famOrder.length >= 2 ? 'ADD ONE MORE TYPEFACE' : 'MAKE A PAIR';
   const lockErr = document.getElementById('pairLockError');
   lockErr.hidden = !needFirst;
-  lockErr.textContent = `Choose a license for ${state.curFam} first, then add the next font.`;
+  lockErr.textContent = `Choose a license for ${state.curFam} first, then add the next font`;
 
   const pairGrid = document.getElementById('pairGrid');
   pairGrid.innerHTML = remainingFams.map((f) => `
@@ -1334,7 +1334,7 @@ function renderCheckout() {
   if (errs.length > 0) {
     document.getElementById('checkoutErrorTitle').textContent =
       errs.length === 1 ? 'One thing is missing' : `${errs.length} things are missing`;
-    document.getElementById('checkoutErrorList').textContent = `Fill in: ${errs.join(', ')}.`;
+    document.getElementById('checkoutErrorList').textContent = `Fill in: ${errs.join(', ')}`;
   }
 
   document.getElementById('emailInput').classList.toggle('is-error', hasErr('email'));
@@ -1375,7 +1375,7 @@ function renderCheckout() {
     itemsEl.innerHTML = `
       <div class="order-empty">
         <strong>Your order is empty</strong>
-        <p>Pick a typeface to start.</p>
+        <p>Pick a typeface to start</p>
         <button type="button" class="btn-solid" id="emptyGoBuyBtn">Browse typefaces</button>
       </div>
     `;
@@ -1468,7 +1468,7 @@ function renderStripeAndDone(curCalc, allCalcs) {
 
   // Done screen
   document.getElementById('doneOrderNo').textContent = `Order #SFT-${10482 + state.orders}`;
-  document.getElementById('doneSub').textContent = `We sent the fonts, the license and the receipt to ${state.email || 'your email'}.`;
+  document.getElementById('doneSub').textContent = `We sent the fonts, the license and the receipt to ${state.email || 'your email'}`;
 
   document.getElementById('doneFiles').innerHTML = allCalcs.map((c) => {
     const countStr = c.o.ci
@@ -1981,7 +1981,7 @@ function renderTrial() {
 
         <div class="trial-field">
           <span class="trial-label"><span class="trial-req">*</span> Where do you plan to use the fonts?</span>
-          <span class="trial-help">Select all that apply.</span>
+          <span class="trial-help">Select all that apply</span>
           <div class="trial-checks">
             ${TRIAL_USE_OPTS.map((u) => `
               <label class="trial-check-row">
@@ -2010,7 +2010,7 @@ function renderTrial() {
       <div class="trial-fields">
         <div class="trial-field">
           <span class="trial-label"><span class="trial-req">*</span> Which typefaces would you like to try?</span>
-          <span class="trial-help">Select all the families you’d like us to send.</span>
+          <span class="trial-help">Select all the families you’d like us to send</span>
           <div class="trial-fonts-grid">
             ${ALL_FAMS.map((f) => {
               const label = `SFT ${f}`;
@@ -2034,7 +2034,7 @@ function renderTrial() {
 
         <div class="trial-field">
           <span class="trial-label">What matters most when choosing a font?</span>
-          <span class="trial-help">Choose up to two.</span>
+          <span class="trial-help">Choose up to two</span>
           <div class="trial-checks">
             ${TRIAL_MATTER_OPTS.map((m) => {
               const on = T.matters.includes(m);
@@ -2068,7 +2068,7 @@ function renderTrial() {
             <label class="trial-check-row ${errs.auth ? 'is-error-text' : ''}">
               <input type="checkbox" data-tf-bool="auth" ${T.auth ? 'checked' : ''} />
               <span class="sq-check" aria-hidden="true"></span>
-              <span><span class="trial-req">*</span> I am authorized to accept these terms on behalf of ${T.company || 'my company'}.</span>
+              <span><span class="trial-req">*</span> I am authorized to accept these terms on behalf of ${T.company || 'my company'}</span>
             </label>
           ` : ''}
           ${minor ? `
@@ -2081,7 +2081,7 @@ function renderTrial() {
           <label class="trial-check-row">
             <input type="checkbox" data-tf-bool="news" ${T.news ? 'checked' : ''} />
             <span class="sq-check" aria-hidden="true"></span>
-            <span>I would like to receive newsletters and updates from Schrifteria by email.</span>
+            <span>I would like to receive newsletters and updates from Schrifteria by email</span>
           </label>
         </div>
       </div>
