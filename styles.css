@@ -1896,20 +1896,844 @@ a:focus-visible {
 }
 
 /* ==========================================================================
+   CATALOG SCREEN (02 Catalog)
+   ========================================================================== */
+.catalog-head {
+  margin-bottom: 32px;
+}
+
+.catalog-sub {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: var(--gray-600);
+}
+
+.catalog-cart-banner {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--neon-50);
+  border: 1px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.catalog-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-grid .pair-card.is-in-order {
+  background: var(--neon-50);
+  border-color: var(--black);
+}
+
+/* ==========================================================================
+   FONT LANDING PAGE + LIVE TESTER (01 Font page)
+   ========================================================================== */
+.font-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.font-strip-btn {
+  padding: 10px 12px;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.font-strip-btn:hover {
+  border-color: var(--black);
+}
+
+.font-strip-btn.is-active {
+  background: var(--neon-50);
+  border-color: var(--black);
+}
+
+.font-strip-aa {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--black);
+}
+
+.font-strip-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.font-back-wrap {
+  margin-bottom: 20px;
+}
+
+.font-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  gap: 32px;
+  align-items: stretch;
+  margin-bottom: 64px;
+}
+
+.font-hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.font-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.font-tag {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+}
+
+.font-hero-title {
+  margin: 0;
+}
+
+.font-hero-desc {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 560px;
+}
+
+.font-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--gray-300);
+  border-bottom: 1px solid var(--gray-300);
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.font-meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.font-meta-label {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+.font-meta-val {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.font-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.font-buy-cta,
+.font-trial-cta {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 15px;
+}
+
+.font-glyph-card {
+  border: 1px solid var(--black);
+  background: var(--white);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.glyph-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-300);
+  padding-bottom: 12px;
+}
+
+.glyph-meta-style {
+  font-family: var(--font-serif);
+}
+
+.glyph-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 196px;
+  line-height: 1;
+  color: var(--black);
+  user-select: none;
+  padding: 12px 0;
+}
+
+.glyph-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.glyph-switch-btn {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* Live Type Tester */
+.tester-section {
+  padding-top: 32px;
+  border-top: 1px solid var(--black);
+}
+
+.tester-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tester-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tester-presets,
+.tester-cases {
+  display: inline-flex;
+  border: 1px solid var(--black);
+}
+
+.tester-chip {
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-right: 1px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tester-chip:last-child {
+  border-right: none;
+}
+
+.tester-chip.is-active {
+  background: var(--black);
+  color: var(--white);
+}
+
+.tester-size-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-300);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--black);
+}
+
+.tester-size-ctrl input[type="range"] {
+  width: 96px;
+  accent-color: var(--black);
+}
+
+.tester-add-row {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.tester-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tester-row {
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tester-row:focus-within {
+  border-color: var(--black);
+}
+
+.tester-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tester-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tester-style-select {
+  height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--gray-300);
+  border-radius: 0;
+  background-color: var(--white);
+  font-size: 13px;
+  color: var(--black);
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 9'%3E%3Cpolygon points='1.5,1.5 10.5,1.5 6,7.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+
+.tester-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--black);
+  line-height: 1.15;
+  padding: 4px 0;
+}
+
+.tester-add-style-btn {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.tester-add-style-btn.is-in {
+  background: var(--neon-50);
+  border-color: var(--black);
+  color: var(--black);
+  font-weight: 600;
+}
+
+/* Font Page Family Showcase */
+.font-family-section {
+  padding-top: 32px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.font-family-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.font-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.font-showcase-col {
+  border: 1px solid var(--gray-300);
+  padding: 18px 20px;
+}
+
+.font-showcase-col-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--gray-600);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--gray-300);
+}
+
+.font-showcase-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 18px;
+  color: var(--black);
+}
+
+.font-showcase-row-wt {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--gray-600);
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ==========================================================================
+   REQUEST TRIAL FONTS WIZARD (01b–01m)
+   ========================================================================== */
+.trial-shell {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.trial-head {
+  margin-bottom: 40px;
+}
+
+.trial-sub {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--gray-600);
+  max-width: 580px;
+}
+
+.trial-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.trial-step-btn {
+  border: none;
+  border-top: 2px solid var(--gray-300);
+  background: none;
+  padding: 14px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--gray-600);
+}
+
+.trial-step-btn.is-active,
+.trial-step-btn.is-done {
+  border-top-color: var(--black);
+  color: var(--black);
+}
+
+.trial-step-btn.is-done {
+  cursor: pointer;
+}
+
+.trial-step-btn:disabled {
+  cursor: default;
+}
+
+.trial-step-num {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gray-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.trial-step-btn.is-active .trial-step-num {
+  background: var(--neon);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.trial-step-btn.is-done .trial-step-num {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.trial-step-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trial-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trial-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trial-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.trial-req {
+  color: #C43D32;
+}
+
+.trial-help {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.45;
+  margin-top: -2px;
+}
+
+.trial-select {
+  width: 100%;
+  height: 52px;
+  padding: 0 38px 0 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: 0;
+  background-color: var(--white);
+  font-size: 15px;
+  color: var(--black);
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpolygon points='1.5,1.5 10.5,1.5 6,7.5' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.trial-select:focus {
+  outline: none;
+  border-color: var(--black);
+}
+
+.trial-select.is-error,
+.trial-input.is-error {
+  border-color: #C43D32;
+}
+
+.trial-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.trial-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--black);
+}
+
+.trial-check-row.is-dim {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.trial-check-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.trial-check-row input:checked + .sq-check {
+  background: var(--black);
+  border-color: var(--black);
+}
+
+.trial-check-row input:checked + .sq-check::after {
+  content: "";
+  width: 8px;
+  height: 4.5px;
+  border-left: 1.8px solid var(--white);
+  border-bottom: 1.8px solid var(--white);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.trial-check-row.is-error-text {
+  color: #C43D32;
+}
+
+.trial-fonts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.trial-font-card {
+  position: relative;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.trial-font-card:hover {
+  border-color: var(--black);
+}
+
+.trial-font-card.is-selected {
+  background: var(--neon-50);
+  border-color: var(--black);
+}
+
+.trial-font-card.is-error {
+  border-color: #C43D32;
+}
+
+.trial-font-card .sq-check {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.trial-font-card.is-selected .sq-check {
+  background: var(--black);
+  border-color: var(--black);
+}
+
+.trial-font-card.is-selected .sq-check::after {
+  content: "";
+  width: 8px;
+  height: 4.5px;
+  border-left: 1.8px solid var(--white);
+  border-bottom: 1.8px solid var(--white);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.trial-font-aa {
+  font-size: 46px;
+  line-height: 1;
+  color: var(--black);
+}
+
+.trial-font-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.trial-section-divider {
+  margin: 12px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-300);
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.trial-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.trial-actions .btn-neon,
+.trial-actions .btn-outline {
+  height: 46px;
+  padding: 0 28px;
+  font-size: 15px;
+}
+
+.trial-foot-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.trial-done-shell {
+  padding-top: 48px;
+}
+
+.trial-done-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   DISCREET PROTOTYPE FLOWS SWITCHER
+   ========================================================================== */
+.flow-switcher {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.flow-pill {
+  height: 34px;
+  padding: 0 12px;
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--black);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.flow-pill:hover {
+  background: var(--neon);
+}
+
+.flow-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--neon);
+  border: 1px solid var(--black);
+}
+
+.flow-menu {
+  width: 310px;
+  max-height: 76vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--black);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+}
+
+.flow-menu-head {
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+
+.flow-menu-x {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.flow-menu-group {
+  padding: 10px 0 6px;
+  border-bottom: 1px solid var(--gray-300);
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-menu-group:last-child {
+  border-bottom: none;
+}
+
+.flow-group-label {
+  padding: 0 14px 6px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--gray-600);
+}
+
+.flow-item {
+  width: 100%;
+  border: none;
+  background: var(--white);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--black);
+}
+
+.flow-item:hover {
+  background: var(--neon-50);
+}
+
+.flow-item code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--gray-600);
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1024px) {
   .styles-layout,
   .checkout-grid,
-  .stripe-shell {
+  .stripe-shell,
+  .font-hero,
+  .font-showcase-grid {
     grid-template-columns: 1fr;
+  }
+
+  .font-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .checkout-summary-col {
     position: static;
   }
 
-  .pair-grid {
+  .pair-grid,
+  .trial-fonts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1927,7 +2751,10 @@ a:focus-visible {
   }
 
   .styles-columns,
-  .pair-grid {
+  .pair-grid,
+  .trial-fonts-grid,
+  .font-strip,
+  .trial-stepper {
     grid-template-columns: 1fr;
   }
 }

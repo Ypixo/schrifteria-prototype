@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Schrifteria — Buy &amp; Checkout Prototype</title>
+  <title>Schrifteria — Full Interactive Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:ital,wght@0,200..900;1,200..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Nunito:wght@600;700&family=Rubik:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <!-- =========================================================
@@ -22,12 +22,12 @@
       </button>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <button type="button" class="nav-link is-current" data-nav="buy">Typefaces</button>
-        <button type="button" class="nav-link" data-nav="buy">Trials</button>
-        <button type="button" class="nav-link" data-nav="buy">In Use</button>
+        <button type="button" class="nav-link is-current" data-nav="catalog">Typefaces</button>
+        <button type="button" class="nav-link" data-nav="trial">Trials</button>
+        <button type="button" class="nav-link" data-nav="font">In Use</button>
         <button type="button" class="nav-link" data-nav="buy">Services</button>
-        <button type="button" class="nav-link" data-nav="buy">Blog</button>
-        <button type="button" class="nav-link" data-nav="buy">About</button>
+        <button type="button" class="nav-link" data-nav="font">Blog</button>
+        <button type="button" class="nav-link" data-nav="font">About</button>
       </nav>
 
       <button type="button" class="cart-btn" id="headerCartBtn" aria-label="Open cart">
@@ -41,6 +41,153 @@
        MAIN WORKSPACE
        ========================================================= -->
   <main class="page-shell" id="top">
+
+    <!-- *******************************************************
+         SCREEN 0A: TYPEFACES CATALOG (02 Catalog)
+         ******************************************************* -->
+    <section class="screen" id="screen-catalog" aria-label="Typefaces catalog" hidden>
+      <div class="page-head catalog-head">
+        <button type="button" class="back-btn" id="catalogBackBtn" hidden><svg class="arrow-svg" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M6.5 1.5L2 6L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Back to your order</span></button>
+        <h1 class="page-title">Typefaces</h1>
+        <p class="catalog-sub" id="catalogSub">Your cart is empty. Pick a typeface to start.</p>
+      </div>
+
+      <div class="catalog-cart-banner" id="catalogCartBanner" hidden>
+        <span id="catalogCartBannerText"></span>
+        <div class="catalog-banner-actions">
+          <button type="button" class="btn-outline" id="catalogToBuyBtn">Back to order</button>
+          <button type="button" class="btn-neon" id="catalogToCheckoutBtn">Check out</button>
+        </div>
+      </div>
+
+      <div class="pair-grid catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- *******************************************************
+         SCREEN 0B: FONT LANDING PAGE + LIVE TESTER (01 Font page)
+         ******************************************************* -->
+    <section class="screen" id="screen-font" aria-label="Font page" hidden>
+      <!-- Top family quick-switch strip -->
+      <div class="font-strip" id="fontStrip" aria-label="All typefaces"></div>
+
+      <div class="font-back-wrap">
+        <button type="button" class="back-btn" id="fontToCatalogBtn"><svg class="arrow-svg" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M6.5 1.5L2 6L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>All typefaces</span></button>
+      </div>
+
+      <!-- Hero Grid -->
+      <div class="font-hero">
+        <div class="font-hero-left">
+          <div class="font-tags" id="fontTags"></div>
+          <h1 class="page-title font-hero-title" id="fontHeroTitle">SFT Schrifted Sans</h1>
+          <p class="font-hero-desc" id="fontHeroDesc"></p>
+
+          <div class="font-meta-grid" id="fontMetaGrid">
+            <div class="font-meta-cell">
+              <span class="font-meta-label">Styles</span>
+              <strong class="font-meta-val" id="fontMetaStyles">32 + 2 variable</strong>
+            </div>
+            <div class="font-meta-cell">
+              <span class="font-meta-label">Scripts</span>
+              <strong class="font-meta-val">Latin, Cyrillic</strong>
+            </div>
+            <div class="font-meta-cell">
+              <span class="font-meta-label">Released</span>
+              <strong class="font-meta-val" id="fontMetaReleased">November 2024</strong>
+            </div>
+          </div>
+
+          <div class="font-hero-actions">
+            <button type="button" class="btn-neon font-buy-cta" id="fontBuyBtn">Buy from $54</button>
+            <button type="button" class="btn-outline font-trial-cta" id="fontTrialBtn">Try for Free</button>
+          </div>
+        </div>
+
+        <div class="font-glyph-card" id="fontGlyphCard">
+          <div class="glyph-top">
+            <span class="glyph-meta-style" id="glyphStyle">DemiBold Italic</span>
+            <span class="glyph-meta-uni" id="glyphUni">Ampersand U+0026</span>
+          </div>
+          <div class="glyph-stage" id="glyphChar">&amp;</div>
+          <div class="glyph-foot">
+            <button type="button" class="btn-outline glyph-switch-btn" id="switchGlyphBtn">Switch glyph</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive Type Tester (01a Tester) -->
+      <section class="flow-section tester-section" id="fptester" aria-labelledby="testerTitle">
+        <div class="tester-head">
+          <div class="step-head" style="margin-bottom:0">
+            <h2 class="step-title" id="testerTitle">TYPE TESTER</h2>
+          </div>
+          <div class="tester-toolbar">
+            <div class="tester-presets" id="testerPresets">
+              <button type="button" class="tester-chip is-active" data-preset="editorial">Editorial</button>
+              <button type="button" class="tester-chip" data-preset="packaging">Packaging</button>
+              <button type="button" class="tester-chip" data-preset="cyrillic">Cyrillic</button>
+            </div>
+            <div class="tester-cases" id="testerCases">
+              <button type="button" class="tester-chip is-active" data-tcase="none">Aa</button>
+              <button type="button" class="tester-chip" data-tcase="uppercase">AA</button>
+              <button type="button" class="tester-chip" data-tcase="lowercase">aa</button>
+            </div>
+            <label class="tester-size-ctrl">
+              <span id="testerSizeVal">48px</span>
+              <input type="range" id="testerSizeSlider" min="20" max="110" value="48" />
+            </label>
+            <button type="button" class="btn-outline tester-add-row" id="testerAddRowBtn">+ Add row</button>
+          </div>
+        </div>
+
+        <div class="tester-rows" id="testerRows"></div>
+      </section>
+
+      <!-- Family Styles Showcase -->
+      <section class="flow-section font-family-section" aria-labelledby="fontFamilyHeading">
+        <div class="font-family-head">
+          <h2 class="step-title" id="fontFamilyHeading">FAMILY</h2>
+          <button type="button" class="btn-neon" id="fontFamilyBuyBtn">Choose licenses &amp; styles</button>
+        </div>
+        <div class="font-showcase-grid" id="fontShowcaseGrid"></div>
+      </section>
+    </section>
+
+    <!-- *******************************************************
+         SCREEN 0C: REQUEST TRIAL FONTS (01b–01m 3-step wizard)
+         ******************************************************* -->
+    <section class="screen" id="screen-trial" aria-label="Request trial fonts" hidden>
+      <div class="trial-shell" id="trialFormWrap">
+        <div class="trial-head">
+          <button type="button" class="back-btn" id="trialBackToFontBtn"><svg class="arrow-svg" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M6.5 1.5L2 6L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Back</span></button>
+          <h1 class="page-title">Request trial fonts</h1>
+          <p class="trial-sub">Choose the typefaces you’d like to try and tell us a little about your project. We’ll email you the trial fonts within one business day.</p>
+        </div>
+
+        <div class="trial-stepper" id="trialStepper"></div>
+
+        <form class="trial-form" id="trialForm" novalidate>
+          <div id="trialStepContent"></div>
+          <div class="error-banner" id="trialErrorBanner" role="alert" hidden>
+            <strong>Please fill in the required fields marked in red.</strong>
+          </div>
+          <div class="trial-actions" id="trialActions"></div>
+          <p class="trial-foot-note" id="trialFootNote" hidden>
+            We’ll email you about your request and may follow up to hear how testing went or clarify how the fonts are being used.
+          </p>
+        </form>
+      </div>
+
+      <!-- 01m Trial: request sent -->
+      <div class="done-shell trial-done-shell" id="trialDoneWrap" hidden>
+        <span class="done-order-no">Trial request received</span>
+        <h1 class="done-title">Request sent</h1>
+        <p class="done-sub" id="trialDoneSub">We’ll email you the trial fonts within one business day.</p>
+        <div class="trial-done-actions">
+          <button type="button" class="btn-neon" id="trialDoneToFontBtn">Back to SFT Schrifted Sans</button>
+          <button type="button" class="btn-outline" id="trialDoneToCatalogBtn">Browse all typefaces</button>
+        </div>
+      </div>
+    </section>
 
     <!-- *******************************************************
          SCREEN 1: BUY / CART
@@ -452,6 +599,50 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=26"></script>
+  <!-- =========================================================
+       DISCREET PROTOTYPE FLOWS SWITCHER (All entry points)
+       ========================================================= -->
+  <div class="flow-switcher" id="flowSwitcher">
+    <div class="flow-menu" id="flowMenu" hidden>
+      <div class="flow-menu-head">
+        <span>All prototype flows</span>
+        <button type="button" class="flow-menu-x" id="flowMenuClose" aria-label="Close">×</button>
+      </div>
+      <div class="flow-menu-group">
+        <span class="flow-group-label">1. Font page &amp; Trial</span>
+        <button type="button" class="flow-item" data-flow="font"><span>01 Font page + Tester</span><code>#font</code></button>
+        <button type="button" class="flow-item" data-flow="trial"><span>01b Trial: Step 1 (empty)</span><code>#trial</code></button>
+        <button type="button" class="flow-item" data-flow="trial-company"><span>01d Trial: Company branch</span><code>#trial-company</code></button>
+        <button type="button" class="flow-item" data-flow="trial-student"><span>01e Trial: Student 13–17</span><code>#trial-student</code></button>
+        <button type="button" class="flow-item" data-flow="trial-sent"><span>01m Trial: Request sent</span><code>#trial-sent</code></button>
+      </div>
+      <div class="flow-menu-group">
+        <span class="flow-group-label">2. Catalog</span>
+        <button type="button" class="flow-item" data-flow="catalog"><span>02 Catalog (empty cart)</span><code>#catalog</code></button>
+        <button type="button" class="flow-item" data-flow="catalog-cart"><span>02a Catalog (font in cart)</span><code>#catalog-cart</code></button>
+      </div>
+      <div class="flow-menu-group">
+        <span class="flow-group-label">3–4. Buy fonts</span>
+        <button type="button" class="flow-item" data-flow="buy"><span>03 Buy: single font</span><code>#buy</code></button>
+        <button type="button" class="flow-item" data-flow="buy-multi"><span>04 Buy: two fonts</span><code>#buy-multi</code></button>
+        <button type="button" class="flow-item" data-flow="quiz"><span>03g License quiz modal</span><code>#quiz</code></button>
+        <button type="button" class="flow-item" data-flow="compare"><span>03f License comparison</span><code>#compare</code></button>
+      </div>
+      <div class="flow-menu-group">
+        <span class="flow-group-label">5–6. Checkout, Stripe &amp; Done</span>
+        <button type="button" class="flow-item" data-flow="checkout"><span>05 Checkout (filled)</span><code>#checkout</code></button>
+        <button type="button" class="flow-item" data-flow="checkout-multi"><span>05c Checkout (2 fonts + NY2027)</span><code>#checkout-multi</code></button>
+        <button type="button" class="flow-item" data-flow="policy"><span>05h Licensing Policy modal</span><code>#policy</code></button>
+        <button type="button" class="flow-item" data-flow="stripe"><span>06 Stripe payment</span><code>#stripe</code></button>
+        <button type="button" class="flow-item" data-flow="done"><span>07 Thank you + Upgrades</span><code>#done</code></button>
+      </div>
+    </div>
+    <button type="button" class="flow-pill" id="flowPillBtn" aria-expanded="false">
+      <span class="flow-dot" aria-hidden="true"></span>
+      <span>Flows</span>
+    </button>
+  </div>
+
+  <script src="app.js?v=27"></script>
 </body>
 </html>

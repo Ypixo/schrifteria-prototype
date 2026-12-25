@@ -28,14 +28,48 @@ const VARS = [
 ];
 
 const FAMS = {
-  'Schrifted Sans':  { ff: 'var(--font-sans)', specClass: 'spec-sans' },
-  'Ritam Sans':      { ff: 'var(--font-ritam)', specClass: 'spec-sans' },
-  'Schrifted Serif': { ff: 'var(--font-serif-d)', specClass: 'spec-serif' },
-  'Schrifted Round': { ff: "'Nunito', var(--font-sans)", specClass: 'spec-round' },
-  'Royalbrick':      { ff: "'Big Shoulders Display', var(--font-sans)", specClass: 'spec-royal' },
-  'Sushka':          { ff: 'var(--font-sushka)', specClass: 'spec-sushka' },
+  'Schrifted Sans':  { ff: 'var(--font-sans)', specClass: 'spec-sans', tags: ['Sans', 'Compact', 'Variable', 'Cyrillic'], desc: 'A rational Swiss-inspired sans with optical Compact widths and crisp geometry. Built for editorial systems, branding and digital interfaces.', stylesCount: '32 + 2 variable', released: 'November 2024' },
+  'Ritam Sans':      { ff: 'var(--font-ritam)', specClass: 'spec-sans', tags: ['Sans', 'Variable', 'Cyrillic'], desc: 'A neo-grotesque with human details: fluid curves and open shapes. Works for brands, editorial and interfaces.', stylesCount: '32 + 2 variable', released: 'November 2024' },
+  'Schrifted Serif': { ff: 'var(--font-serif-d)', specClass: 'spec-serif', tags: ['Serif', 'Text & Display', 'Cyrillic'], desc: 'Sharp-cut contemporary editorial serif with Text, Subhead and Display optical sizes. Pairs naturally with Schrifted Sans.', stylesCount: '32 + 2 variable', released: 'May 2024' },
+  'Schrifted Round': { ff: "'Nunito', var(--font-sans)", specClass: 'spec-round', tags: ['Rounded', 'Friendly', 'Cyrillic'], desc: 'Soft terminal geometry built on the Schrifted Sans skeleton for packaging, consumer brands and warm interfaces.', stylesCount: '24 + 2 variable', released: 'September 2024' },
+  'Royalbrick':      { ff: "'Big Shoulders Display', var(--font-sans)", specClass: 'spec-royal', tags: ['Display', 'Condensed', 'Poster'], desc: 'High-impact architectural condensed display typeface engineered for posters, headlines and bold identities.', stylesCount: '16 + 1 variable', released: 'March 2024' },
+  'Sushka':          { ff: 'var(--font-sushka)', specClass: 'spec-sushka', tags: ['Display', 'Geometric', 'Cyrillic'], desc: 'Playful modular display family with crisp cuts and expressive proportions for campaigns and titles.', stylesCount: '18 + 1 variable', released: 'May 2023' },
 };
 const ALL_FAMS = Object.keys(FAMS);
+
+const GLYPHS = [
+  { ch: '&', style: 'DemiBold Italic', uni: 'Ampersand U+0026', w: 600, fs: 'italic' },
+  { ch: 'g', style: 'Regular', uni: 'Latin Small Letter G U+0067', w: 400, fs: 'normal' },
+  { ch: 'R', style: 'Bold', uni: 'Latin Capital Letter R U+0052', w: 700, fs: 'normal' },
+  { ch: 'Я', style: 'Medium Italic', uni: 'Cyrillic Capital Letter Ya U+042F', w: 500, fs: 'italic' },
+  { ch: '7', style: 'ExtraBold', uni: 'Digit Seven U+0037', w: 800, fs: 'normal' },
+  { ch: 'Q', style: 'Light Italic', uni: 'Latin Capital Letter Q U+0051', w: 300, fs: 'italic' },
+];
+
+const TESTER_PRESETS = {
+  editorial: 'Fast food and fine dining represent two ends of the restaurant spectrum',
+  packaging: 'BOTANICAL ROASTERY · BATCH 04 · 250G NET WT · BERLIN',
+  cyrillic: 'Шрифтерия — независимая словолитня из Берлина и Тбилиси',
+};
+
+const TRIAL_COUNTRIES = [
+  'Australia', 'Austria', 'Belgium', 'Brazil', 'Canada', 'Czechia', 'Denmark', 'Estonia',
+  'Finland', 'France', 'Georgia', 'Germany', 'Greece', 'Hungary', 'Iceland', 'India',
+  'Ireland', 'Israel', 'Italy', 'Japan', 'Kazakhstan', 'Latvia', 'Lithuania', 'Mexico',
+  'Netherlands', 'New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania', 'Russia',
+  'Serbia', 'Singapore', 'South Korea', 'Spain', 'Sweden', 'Switzerland', 'Türkiye',
+  'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States', 'Other',
+];
+
+const TRIAL_USE_OPTS = [
+  'Not decided yet', 'Print or desktop design', 'Website', 'Mobile or web app',
+  'Logo or brand identity', 'Video or motion', 'Social media or advertising', 'Other',
+];
+
+const TRIAL_MATTER_OPTS = [
+  'Design quality', 'Language support', 'License flexibility', 'Price',
+  'Number of weights or styles', 'Variable font',
+];
 
 const TIERS = {
   desktop: [
@@ -127,6 +161,49 @@ function createInitialState() {
     qWeb: 1,
     qApp: 1,
     qLogo: 1,
+
+    // Font page & Live Tester state
+    fontPageFam: 'Schrifted Sans',
+    glyphIdx: 0,
+    testerPreset: 'editorial',
+    testerCase: 'none',
+    testerSize: 48,
+    testerRows: [
+      { styleId: 'upright-Bold', text: TESTER_PRESETS.editorial },
+      { styleId: 'italic-Regular', text: 'Fluid proportions engineered for display headlines and dense UI' },
+      { styleId: 'compact-DemiBold', text: 'Compact widths save space without losing Swiss clarity' },
+    ],
+
+    // 3-step Trial request wizard state
+    trial: {
+      step: 0,
+      tried: false,
+      sent: false,
+      email: '',
+      name: '',
+      country: '',
+      age: '',
+      holder: '',
+      company: '',
+      gfirst: '',
+      glast: '',
+      gemail: '',
+      role: '',
+      school: '',
+      team: '',
+      project: '',
+      use: [],
+      stage: '',
+      decision: '',
+      fonts: ['SFT Schrifted Sans'],
+      exper: '',
+      matters: [],
+      referral: '',
+      terms: false,
+      auth: false,
+      student: false,
+      news: false,
+    },
   };
 }
 
@@ -369,28 +446,56 @@ function computeNudge(curCalc) {
 }
 
 /* ==========================================================================
-   NAVIGATION
+   NAVIGATION & HASH ROUTING
    ========================================================================== */
-function goScreen(screen) {
+const ALL_SCREENS = ['catalog', 'font', 'trial', 'buy', 'checkout', 'stripe', 'done'];
+
+function goScreen(screen, opts = {}) {
   state.screen = screen;
-  ['buy', 'checkout', 'stripe', 'done'].forEach((s) => {
-    document.getElementById(`screen-${s}`).hidden = s !== screen;
+  ALL_SCREENS.forEach((s) => {
+    const el = document.getElementById(`screen-${s}`);
+    if (el) el.hidden = s !== screen;
   });
+  document.querySelectorAll('.site-nav .nav-link').forEach((btn) => {
+    const nav = btn.dataset.nav;
+    const active =
+      (nav === 'catalog' && (screen === 'catalog' || screen === 'font' || screen === 'buy')) ||
+      (nav === 'trial' && screen === 'trial');
+    btn.classList.toggle('is-current', active);
+  });
+  if (!opts.skipHash && window.location.hash !== `#${screen}`) {
+    history.replaceState(null, '', `#${screen}`);
+  }
   renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!opts.noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ==========================================================================
    INITIALIZATION & EVENTS
    ========================================================================== */
 function init() {
-  document.getElementById('logoHomeBtn').addEventListener('click', () => goScreen('buy'));
-  document.getElementById('buyBackBtn').addEventListener('click', () => goScreen('buy'));
-  document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => goScreen(b.dataset.nav)));
+  document.getElementById('logoHomeBtn').addEventListener('click', () => goScreen('catalog'));
+  document.getElementById('buyBackBtn').addEventListener('click', () => {
+    state.fontPageFam = state.curFam;
+    goScreen('font');
+  });
+  document.querySelectorAll('[data-nav]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.dataset.nav === 'trial') {
+        state.trial.sent = false;
+        state.trial.tried = false;
+      }
+      goScreen(b.dataset.nav);
+    });
+  });
 
   document.getElementById('headerCartBtn').addEventListener('click', () => {
     goScreen('checkout');
   });
+
+  bindCatalogAndFontEvents();
+  bindTrialEvents();
+  bindFlowSwitcher();
 
   document.getElementById('clearStylesBtn').addEventListener('click', () => {
     const hasAny = state.complete || state.sel.length > 0;
@@ -444,7 +549,11 @@ function init() {
   bindCheckoutEvents();
   bindStripeAndDoneEvents();
   bindModalEvents();
-  renderAll();
+
+  window.addEventListener('hashchange', () => applyHashRoute());
+  if (!applyHashRoute()) {
+    goScreen('buy', { skipHash: true, noScroll: true });
+  }
 }
 
 function bindCheckoutEvents() {
@@ -779,6 +888,9 @@ function renderAll() {
   const totalUnits = state.screen === 'done' ? 0 : allCalcs.reduce((sum, c) => sum + c.o.units.length, 0);
   document.getElementById('cartCount').textContent = String(totalUnits);
 
+  renderCatalog(allCalcs);
+  renderFontPage(curCalc);
+  renderTrial();
   renderBuy(curCalc, allCalcs);
   renderCheckout();
   renderStripeAndDone(curCalc, allCalcs);
@@ -1096,11 +1208,18 @@ function renderBuy(curCalc, allCalcs) {
         <p class="pair-price">From ${fmt(sp)} per style</p>
       </div>
       <div class="pair-actions">
-        <button type="button" class="btn-outline">View</button>
+        <button type="button" class="btn-outline" data-view-fam="${f}">View</button>
         <button type="button" class="btn-solid" data-add-fam="${f}">+ Add</button>
       </div>
     </article>
   `).join('');
+
+  pairGrid.querySelectorAll('[data-view-fam]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fontPageFam = b.dataset.viewFam;
+      goScreen('font');
+    });
+  });
 
   pairGrid.querySelectorAll('[data-add-fam]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -1408,3 +1527,828 @@ function renderStripeAndDone(curCalc, allCalcs) {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* ==========================================================================
+   SCREEN 0A: CATALOG
+   ========================================================================== */
+function bindCatalogAndFontEvents() {
+  document.getElementById('catalogBackBtn').addEventListener('click', () => goScreen('buy'));
+  document.getElementById('catalogToBuyBtn').addEventListener('click', () => goScreen('buy'));
+  document.getElementById('catalogToCheckoutBtn').addEventListener('click', () => goScreen('checkout'));
+
+  document.getElementById('fontToCatalogBtn').addEventListener('click', () => goScreen('catalog'));
+  document.getElementById('fontBuyBtn').addEventListener('click', () => {
+    switchFam(state.fontPageFam);
+    goScreen('buy');
+  });
+  document.getElementById('fontFamilyBuyBtn').addEventListener('click', () => {
+    switchFam(state.fontPageFam);
+    goScreen('buy');
+  });
+  document.getElementById('fontTrialBtn').addEventListener('click', () => {
+    state.trial.sent = false;
+    state.trial.tried = false;
+    state.trial.step = 0;
+    const fullName = `SFT ${state.fontPageFam}`;
+    if (!state.trial.fonts.includes(fullName)) state.trial.fonts = [fullName];
+    goScreen('trial');
+  });
+  document.getElementById('switchGlyphBtn').addEventListener('click', () => {
+    state.glyphIdx = (state.glyphIdx + 1) % GLYPHS.length;
+    renderFontPage(calcFam(state.curFam));
+  });
+
+  document.querySelectorAll('#testerPresets [data-preset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.testerPreset = b.dataset.preset;
+      const sample = TESTER_PRESETS[state.testerPreset];
+      if (state.testerRows[0]) state.testerRows[0].text = sample;
+      renderFontPage(calcFam(state.curFam));
+    });
+  });
+
+  document.querySelectorAll('#testerCases [data-tcase]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.testerCase = b.dataset.tcase;
+      renderFontPage(calcFam(state.curFam));
+    });
+  });
+
+  document.getElementById('testerSizeSlider').addEventListener('input', (e) => {
+    state.testerSize = Number(e.target.value);
+    document.getElementById('testerSizeVal').textContent = `${state.testerSize}px`;
+    document.querySelectorAll('#testerRows .tester-input').forEach((inp) => {
+      inp.style.fontSize = `${state.testerSize}px`;
+    });
+  });
+
+  document.getElementById('testerAddRowBtn').addEventListener('click', () => {
+    const allIds = SUBS.flatMap((su) => idsOf(su.id));
+    const pick = allIds[(state.testerRows.length * 7 + 3) % allIds.length];
+    state.testerRows.push({ styleId: pick, text: TESTER_PRESETS[state.testerPreset] });
+    renderFontPage(calcFam(state.curFam));
+  });
+}
+
+function renderCatalog(allCalcs) {
+  const hasCart = allCalcs.length > 0;
+  document.getElementById('catalogBackBtn').hidden = !hasCart;
+  document.getElementById('catalogCartBanner').hidden = !hasCart;
+  if (hasCart) {
+    document.getElementById('catalogCartBannerText').textContent =
+      `In your cart: ${allCalcs.map((c) => `SFT ${c.f} (${textOf(c.o)})`).join(' · ')}`;
+    document.getElementById('catalogSub').textContent =
+      'Pick another typeface to add to your order, or return to configure your licenses.';
+  } else {
+    document.getElementById('catalogSub').textContent = 'Your cart is empty. Pick a typeface to start.';
+  }
+
+  const grid = document.getElementById('catalogGrid');
+  grid.innerHTML = ALL_FAMS.map((f) => {
+    const inOrder = allCalcs.some((c) => c.f === f);
+    const meta = FAMS[f];
+    return `
+      <article class="pair-card ${inOrder ? 'is-in-order' : ''}">
+        <div class="pair-specimen ${meta.specClass}">Aa</div>
+        <div>
+          <h3 class="pair-name" style="font-family:${meta.ff}">SFT ${f}</h3>
+          <p class="pair-price">${inOrder ? 'In your order' : 'From $54 per style'}</p>
+        </div>
+        <div class="pair-actions">
+          <button type="button" class="btn-outline" data-cat-view="${f}">View</button>
+          <button type="button" class="${inOrder ? 'btn-outline' : 'btn-solid'}" data-cat-add="${f}">${inOrder ? 'Edit' : '+ Add'}</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-cat-view]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fontPageFam = b.dataset.catView;
+      goScreen('font');
+    });
+  });
+
+  grid.querySelectorAll('[data-cat-add]').forEach((b) => {
+    b.addEventListener('click', () => {
+      switchFam(b.dataset.catAdd);
+      goScreen('buy');
+    });
+  });
+}
+
+/* ==========================================================================
+   SCREEN 0B: FONT LANDING PAGE + LIVE TESTER
+   ========================================================================== */
+function renderFontPage(curCalc) {
+  const f = state.fontPageFam || 'Schrifted Sans';
+  const meta = FAMS[f];
+
+  // Top strip
+  const strip = document.getElementById('fontStrip');
+  strip.innerHTML = ALL_FAMS.map((name) => `
+    <button type="button" class="font-strip-btn ${name === f ? 'is-active' : ''}" data-strip-fam="${name}">
+      <span class="font-strip-aa ${FAMS[name].specClass}">Aa</span>
+      <span class="font-strip-name">${name}</span>
+    </button>
+  `).join('');
+
+  strip.querySelectorAll('[data-strip-fam]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fontPageFam = b.dataset.stripFam;
+      renderFontPage(calcFam(state.curFam));
+    });
+  });
+
+  // Hero
+  document.getElementById('fontTags').innerHTML = meta.tags.map((t) => `<span class="font-tag">${t}</span>`).join('');
+  const heroTitle = document.getElementById('fontHeroTitle');
+  heroTitle.textContent = `SFT ${f}`;
+  heroTitle.style.fontFamily = meta.ff;
+  document.getElementById('fontHeroDesc').textContent = meta.desc;
+  document.getElementById('fontMetaStyles').textContent = meta.stylesCount;
+  document.getElementById('fontMetaReleased').textContent = meta.released;
+
+  // Glyph specimen
+  const g = GLYPHS[state.glyphIdx % GLYPHS.length];
+  document.getElementById('glyphStyle').textContent = g.style;
+  document.getElementById('glyphUni').textContent = g.uni;
+  const gStage = document.getElementById('glyphChar');
+  gStage.textContent = g.ch;
+  gStage.style.fontFamily = meta.ff;
+  gStage.style.fontWeight = String(g.w);
+  gStage.style.fontStyle = g.fs;
+
+  // Tester toolbar active chips
+  document.querySelectorAll('#testerPresets [data-preset]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.preset === state.testerPreset);
+  });
+  document.querySelectorAll('#testerCases [data-tcase]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.tcase === state.testerCase);
+  });
+  document.getElementById('testerSizeVal').textContent = `${state.testerSize}px`;
+  document.getElementById('testerSizeSlider').value = String(state.testerSize);
+
+  // Tester rows
+  const allStyleIds = SUBS.flatMap((su) => idsOf(su.id));
+  const famSt = getFamState(f);
+  const rowsEl = document.getElementById('testerRows');
+  rowsEl.innerHTML = state.testerRows.map((row, idx) => {
+    const [subId, wtName] = row.styleId.split('-');
+    const su = SUBS.find((x) => x.id === subId) || SUBS[0];
+    const wt = (W8.find((x) => x[0] === wtName) || W8[2])[1];
+    const isIn = famSt.complete || famSt.sel.includes(row.styleId);
+    const ffStyle = su.compact ? "'SFT Schrifted Sans Compact', var(--font-sans)" : meta.ff;
+    return `
+      <div class="tester-row">
+        <div class="tester-row-top">
+          <div class="tester-row-controls">
+            <select class="tester-style-select" data-trow-style="${idx}" aria-label="Style">
+              ${allStyleIds.map((id) => `<option value="${id}" ${id === row.styleId ? 'selected' : ''}>${styleOf(id).name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="tester-row-controls">
+            <button type="button" class="btn-outline tester-add-style-btn ${isIn ? 'is-in' : ''}" data-trow-add="${row.styleId}">
+              ${famSt.complete ? '✓ In Complete Family' : (isIn ? '✓ Added to order' : `+ Add ${styleOf(row.styleId).name} · $54`)}
+            </button>
+            ${state.testerRows.length > 1 ? `<button type="button" class="icon-x" data-trow-rm="${idx}" aria-label="Remove row">×</button>` : ''}
+          </div>
+        </div>
+        <div
+          class="tester-input"
+          contenteditable="true"
+          spellcheck="false"
+          data-trow-text="${idx}"
+          style="font-family:${ffStyle};font-weight:${wt};font-style:${su.fs};font-size:${state.testerSize}px;text-transform:${state.testerCase}"
+        >${row.text}</div>
+      </div>
+    `;
+  }).join('');
+
+  rowsEl.querySelectorAll('[data-trow-style]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      state.testerRows[Number(sel.dataset.trowStyle)].styleId = sel.value;
+      renderFontPage(calcFam(state.curFam));
+    });
+  });
+
+  rowsEl.querySelectorAll('[data-trow-text]').forEach((inp) => {
+    inp.addEventListener('input', () => {
+      state.testerRows[Number(inp.dataset.trowText)].text = inp.textContent || '';
+    });
+  });
+
+  rowsEl.querySelectorAll('[data-trow-add]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.trowAdd;
+      setFamState(f, (prev) => {
+        if (prev.complete) return {};
+        const has = prev.sel.includes(id);
+        return { sel: has ? prev.sel.filter((x) => x !== id) : prev.sel.concat([id]) };
+      });
+      if (!state.famOrder.includes(f)) state.famOrder.push(f);
+      renderAll();
+    });
+  });
+
+  rowsEl.querySelectorAll('[data-trow-rm]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.testerRows.splice(Number(btn.dataset.trowRm), 1);
+      renderFontPage(calcFam(state.curFam));
+    });
+  });
+
+  // Family Showcase 2x2
+  document.getElementById('fontShowcaseGrid').innerHTML = SUBS.map((su) => `
+    <div class="font-showcase-col">
+      <div class="font-showcase-col-title">${su.name}</div>
+      ${W8.map(([w, wt]) => {
+        const ffRow = su.compact ? "'SFT Schrifted Sans Compact', var(--font-sans)" : meta.ff;
+        return `
+          <div class="font-showcase-row" style="font-family:${ffRow};font-weight:${wt};font-style:${su.fs}">
+            <span>${w}</span>
+            <span class="font-showcase-row-wt">${wt}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+/* ==========================================================================
+   SCREEN 0C: 3-STEP TRIAL REQUEST WIZARD (01b–01m)
+   ========================================================================== */
+function bindTrialEvents() {
+  document.getElementById('trialBackToFontBtn').addEventListener('click', () => goScreen('font'));
+  document.getElementById('trialDoneToFontBtn').addEventListener('click', () => {
+    state.trial.sent = false;
+    goScreen('font');
+  });
+  document.getElementById('trialDoneToCatalogBtn').addEventListener('click', () => {
+    state.trial.sent = false;
+    goScreen('catalog');
+  });
+
+  document.getElementById('trialForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errs = getTrialErrors(state.trial);
+    if (Object.keys(errs).length > 0) {
+      state.trial.tried = true;
+      renderTrial();
+      return;
+    }
+    state.trial.tried = false;
+    if (state.trial.step < 2) {
+      state.trial.step += 1;
+      renderTrial();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      state.trial.sent = true;
+      history.replaceState(null, '', '#trial-sent');
+      renderTrial();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+function getTrialErrors(T) {
+  const e = {};
+  const adult = T.age === '18 or older';
+  const minor = T.age === '13–17 (student request)';
+  const company = adult && T.holder === 'My studio or company';
+
+  if (T.step === 0) {
+    if (!/.+@.+\..+/.test(T.email.trim())) e.email = 'Enter a valid email address.';
+    if (!T.name.trim()) e.name = 'Enter your full name.';
+    if (!T.country) e.country = 'Select your country.';
+    if (!T.age) e.age = 'Select your age group.';
+    if (adult && !T.holder) e.holder = 'Select who will hold the trial license.';
+    if (company && !T.company.trim()) e.company = 'Enter your company or studio name.';
+    if (minor) {
+      if (!T.gfirst.trim()) e.gfirst = 'Enter parent or guardian first name.';
+      if (!T.glast.trim()) e.glast = 'Enter parent or guardian last name.';
+      if (!/.+@.+\..+/.test(T.gemail.trim())) e.gemail = 'Enter a valid guardian email.';
+    }
+    if (!T.role) e.role = 'Select what best describes you.';
+  } else if (T.step === 1) {
+    if (!T.project) e.project = 'Select what you are testing the fonts for.';
+    if (T.use.length === 0) e.use = 'Select at least one use case.';
+  } else if (T.step === 2) {
+    if (T.fonts.length === 0) e.fonts = 'Choose at least one typeface.';
+    if (!T.referral) e.referral = 'Select how you found us.';
+    if (!T.terms) e.terms = 'Required';
+    if (company && !T.auth) e.auth = 'Required';
+    if (minor && !T.student) e.student = 'Required';
+  }
+  return e;
+}
+
+function renderTrial() {
+  const T = state.trial;
+  document.getElementById('trialFormWrap').hidden = !!T.sent;
+  document.getElementById('trialDoneWrap').hidden = !T.sent;
+
+  if (T.sent) {
+    document.getElementById('trialDoneSub').textContent = T.email
+      ? `We’ll email the trial fonts to ${T.email} within one business day.`
+      : 'We’ll email you the trial fonts within one business day.';
+    document.getElementById('trialDoneToFontBtn').textContent = `Back to SFT ${state.fontPageFam}`;
+    return;
+  }
+
+  const errs = T.tried ? getTrialErrors(T) : {};
+  const adult = T.age === '18 or older';
+  const minor = T.age === '13–17 (student request)';
+  const company = adult && T.holder === 'My studio or company';
+
+  // Stepper
+  const stepNames = ['About you', 'Your project', 'Your typefaces'];
+  const stepperEl = document.getElementById('trialStepper');
+  stepperEl.innerHTML = stepNames.map((label, i) => `
+    <button type="button" class="trial-step-btn ${i === T.step ? 'is-active' : (i < T.step ? 'is-done' : '')}" ${i >= T.step ? 'disabled' : ''} data-tstep="${i}">
+      <span class="trial-step-num">${i < T.step ? '✓' : i + 1}</span>
+      <span class="trial-step-label">${label}</span>
+    </button>
+  `).join('');
+
+  stepperEl.querySelectorAll('[data-tstep]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const target = Number(b.dataset.tstep);
+      if (target < T.step) {
+        T.step = target;
+        T.tried = false;
+        renderTrial();
+      }
+    });
+  });
+
+  const optHtml = (list, cur, ph = 'Select an option') =>
+    `<option value="">${ph}</option>` + list.map((v) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${v}</option>`).join('');
+
+  const contentEl = document.getElementById('trialStepContent');
+
+  if (T.step === 0) {
+    contentEl.innerHTML = `
+      <div class="trial-fields">
+        <div class="trial-field">
+          <label class="trial-label" for="tfEmail"><span class="trial-req">*</span> Email</label>
+          <span class="trial-help">For a company project, please use your work email.</span>
+          <input id="tfEmail" type="email" class="text-input trial-input ${errs.email ? 'is-error' : ''}" data-tf="email" value="${T.email}" placeholder="you@example.com" />
+          ${errs.email ? `<span class="field-error">${errs.email}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfName"><span class="trial-req">*</span> Full name</label>
+          <input id="tfName" type="text" class="text-input trial-input ${errs.name ? 'is-error' : ''}" data-tf="name" value="${T.name}" placeholder="Full name" />
+          ${errs.name ? `<span class="field-error">${errs.name}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfCountry"><span class="trial-req">*</span> Country</label>
+          <select id="tfCountry" class="trial-select ${errs.country ? 'is-error' : ''}" data-tf="country">${optHtml(TRIAL_COUNTRIES, T.country, 'Select a country')}</select>
+          ${errs.country ? `<span class="field-error">${errs.country}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfAge"><span class="trial-req">*</span> Which age group are you in?</label>
+          <span class="trial-help">Trial requests are open to people 18 or older and to students aged 13–17 for noncommercial coursework or portfolio projects.</span>
+          <select id="tfAge" class="trial-select ${errs.age ? 'is-error' : ''}" data-tf="age" data-tf-rerender="1">${optHtml(['18 or older', '13–17 (student request)'], T.age)}</select>
+          ${errs.age ? `<span class="field-error">${errs.age}</span>` : ''}
+        </div>
+
+        ${adult ? `
+          <div class="trial-field">
+            <label class="trial-label" for="tfHolder"><span class="trial-req">*</span> Who will hold the trial license?</label>
+            <select id="tfHolder" class="trial-select ${errs.holder ? 'is-error' : ''}" data-tf="holder" data-tf-rerender="1">${optHtml(['Me', 'My studio or company'], T.holder)}</select>
+            ${errs.holder ? `<span class="field-error">${errs.holder}</span>` : ''}
+          </div>
+        ` : ''}
+
+        ${company ? `
+          <div class="trial-field">
+            <label class="trial-label" for="tfCompany"><span class="trial-req">*</span> Company or studio name</label>
+            <input id="tfCompany" type="text" class="text-input trial-input ${errs.company ? 'is-error' : ''}" data-tf="company" value="${T.company}" placeholder="North Studio Ltd" />
+            ${errs.company ? `<span class="field-error">${errs.company}</span>` : ''}
+          </div>
+        ` : ''}
+
+        ${minor ? `
+          <div class="trial-field">
+            <label class="trial-label" for="tfGfirst"><span class="trial-req">*</span> Parent or legal guardian’s first name</label>
+            <input id="tfGfirst" type="text" class="text-input trial-input ${errs.gfirst ? 'is-error' : ''}" data-tf="gfirst" value="${T.gfirst}" />
+            ${errs.gfirst ? `<span class="field-error">${errs.gfirst}</span>` : ''}
+          </div>
+          <div class="trial-field">
+            <label class="trial-label" for="tfGlast"><span class="trial-req">*</span> Parent or legal guardian’s last name</label>
+            <input id="tfGlast" type="text" class="text-input trial-input ${errs.glast ? 'is-error' : ''}" data-tf="glast" value="${T.glast}" />
+            ${errs.glast ? `<span class="field-error">${errs.glast}</span>` : ''}
+          </div>
+          <div class="trial-field">
+            <label class="trial-label" for="tfGemail"><span class="trial-req">*</span> Parent or legal guardian’s email</label>
+            <span class="trial-help">We’ll contact your parent or legal guardian separately for their consent before sending the fonts.</span>
+            <input id="tfGemail" type="email" class="text-input trial-input ${errs.gemail ? 'is-error' : ''}" data-tf="gemail" value="${T.gemail}" placeholder="guardian@example.com" />
+            ${errs.gemail ? `<span class="field-error">${errs.gemail}</span>` : ''}
+          </div>
+        ` : ''}
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfRole"><span class="trial-req">*</span> Which best describes you?</label>
+          <select id="tfRole" class="trial-select ${errs.role ? 'is-error' : ''}" data-tf="role" data-tf-rerender="1">${optHtml(['Freelance designer', 'Design or branding agency', 'In-house designer', 'Developer', 'Student', 'Hobby or personal use', 'Other'], T.role)}</select>
+          ${errs.role ? `<span class="field-error">${errs.role}</span>` : ''}
+        </div>
+
+        ${T.role === 'Student' ? `
+          <div class="trial-field">
+            <label class="trial-label" for="tfSchool">Educational institution</label>
+            <input id="tfSchool" type="text" class="text-input trial-input" data-tf="school" value="${T.school}" placeholder="University or design school" />
+          </div>
+        ` : ''}
+      </div>
+    `;
+  } else if (T.step === 1) {
+    contentEl.innerHTML = `
+      <div class="trial-fields">
+        <div class="trial-field">
+          <label class="trial-label" for="tfTeam">How many people on your team might use the fonts?</label>
+          <select id="tfTeam" class="trial-select" data-tf="team">${optHtml(['Just me', '2–5', '6–20', 'More than 20'], T.team)}</select>
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfProject"><span class="trial-req">*</span> What are you testing the fonts for?</label>
+          <select id="tfProject" class="trial-select ${errs.project ? 'is-error' : ''}" data-tf="project">${optHtml(['Exploring or building my font library', 'A client project', 'Our own brand or company', 'A personal project', 'A student project'], T.project)}</select>
+          ${errs.project ? `<span class="field-error">${errs.project}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <span class="trial-label"><span class="trial-req">*</span> Where do you plan to use the fonts?</span>
+          <span class="trial-help">Select all that apply.</span>
+          <div class="trial-checks">
+            ${TRIAL_USE_OPTS.map((u) => `
+              <label class="trial-check-row">
+                <input type="checkbox" data-tf-arr="use" value="${u}" ${T.use.includes(u) ? 'checked' : ''} />
+                <span class="sq-check" aria-hidden="true"></span>
+                <span>${u}</span>
+              </label>
+            `).join('')}
+          </div>
+          ${errs.use ? `<span class="field-error">${errs.use}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfStage">What stage is the project at?</label>
+          <select id="tfStage" class="trial-select" data-tf="stage">${optHtml(['No specific project yet', 'Already in progress', 'Starting within a month', 'Starting in 1–3 months'], T.stage)}</select>
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfDecision">Who decides on the font purchase?</label>
+          <select id="tfDecision" class="trial-select" data-tf="decision">${optHtml(['I do', 'My client', 'My manager or team', 'Procurement'], T.decision)}</select>
+        </div>
+      </div>
+    `;
+  } else {
+    contentEl.innerHTML = `
+      <div class="trial-fields">
+        <div class="trial-field">
+          <span class="trial-label"><span class="trial-req">*</span> Which typefaces would you like to try?</span>
+          <span class="trial-help">Select all the families you’d like us to send.</span>
+          <div class="trial-fonts-grid">
+            ${ALL_FAMS.map((f) => {
+              const label = `SFT ${f}`;
+              const on = T.fonts.includes(label);
+              return `
+                <button type="button" class="trial-font-card ${on ? 'is-selected' : ''} ${errs.fonts && !on ? 'is-error' : ''}" data-tf-font="${label}" aria-pressed="${on}">
+                  <span class="sq-check" aria-hidden="true"></span>
+                  <span class="trial-font-aa ${FAMS[f].specClass}">Aa</span>
+                  <span class="trial-font-name" style="font-family:${FAMS[f].ff}">${label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${errs.fonts ? `<span class="field-error">${errs.fonts}</span>` : ''}
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfExper">Have you bought fonts from independent foundries before?</label>
+          <select id="tfExper" class="trial-select" data-tf="exper">${optHtml(['Yes, regularly', 'Once or twice', 'No, I mostly use free fonts', 'No, I use subscriptions such as Adobe Fonts'], T.exper)}</select>
+        </div>
+
+        <div class="trial-field">
+          <span class="trial-label">What matters most when choosing a font?</span>
+          <span class="trial-help">Choose up to two.</span>
+          <div class="trial-checks">
+            ${TRIAL_MATTER_OPTS.map((m) => {
+              const on = T.matters.includes(m);
+              const disabled = !on && T.matters.length >= 2;
+              return `
+                <label class="trial-check-row ${disabled ? 'is-dim' : ''}">
+                  <input type="checkbox" data-tf-arr="matters" value="${m}" ${on ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
+                  <span class="sq-check" aria-hidden="true"></span>
+                  <span>${m}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="trial-field">
+          <label class="trial-label" for="tfRef"><span class="trial-req">*</span> How did you find us?</label>
+          <select id="tfRef" class="trial-select ${errs.referral ? 'is-error' : ''}" data-tf="referral">${optHtml(['Behance', 'Instagram', 'Google search', 'Recommendation, collection, or colleague', 'Pinterest', 'Font marketplace', 'ChatGPT or another AI assistant', 'Other'], T.referral)}</select>
+          ${errs.referral ? `<span class="field-error">${errs.referral}</span>` : ''}
+        </div>
+
+        <h3 class="trial-section-divider">License and email preferences</h3>
+
+        <div class="trial-checks">
+          <label class="trial-check-row ${errs.terms ? 'is-error-text' : ''}">
+            <input type="checkbox" data-tf-bool="terms" ${T.terms ? 'checked' : ''} />
+            <span class="sq-check" aria-hidden="true"></span>
+            <span><span class="trial-req">*</span> I accept the <button type="button" class="underline-btn" id="trialOpenPolicyBtn">General Terms and Supplemental Trial License Rules</button> and agree to comply with them. I have read the Privacy Policy and Terms &amp; Conditions.</span>
+          </label>
+          ${company ? `
+            <label class="trial-check-row ${errs.auth ? 'is-error-text' : ''}">
+              <input type="checkbox" data-tf-bool="auth" ${T.auth ? 'checked' : ''} />
+              <span class="sq-check" aria-hidden="true"></span>
+              <span><span class="trial-req">*</span> I am authorized to accept these terms on behalf of ${T.company || 'my company'}.</span>
+            </label>
+          ` : ''}
+          ${minor ? `
+            <label class="trial-check-row ${errs.student ? 'is-error-text' : ''}">
+              <input type="checkbox" data-tf-bool="student" ${T.student ? 'checked' : ''} />
+              <span class="sq-check" aria-hidden="true"></span>
+              <span><span class="trial-req">*</span> I am requesting the trial for my own noncommercial student work. I understand that my parent or legal guardian must also accept the terms before I receive the fonts.</span>
+            </label>
+          ` : ''}
+          <label class="trial-check-row">
+            <input type="checkbox" data-tf-bool="news" ${T.news ? 'checked' : ''} />
+            <span class="sq-check" aria-hidden="true"></span>
+            <span>I would like to receive newsletters and updates from Schrifteria by email.</span>
+          </label>
+        </div>
+      </div>
+    `;
+  }
+
+  // Bind step inputs
+  contentEl.querySelectorAll('[data-tf]').forEach((el) => {
+    const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      T[el.dataset.tf] = el.value;
+      if (el.dataset.tfRerender || T.tried) renderTrial();
+    });
+  });
+
+  contentEl.querySelectorAll('[data-tf-arr]').forEach((el) => {
+    el.addEventListener('change', () => {
+      const key = el.dataset.tfArr;
+      const val = el.value;
+      if (el.checked) {
+        if (!T[key].includes(val)) T[key].push(val);
+      } else {
+        T[key] = T[key].filter((x) => x !== val);
+      }
+      renderTrial();
+    });
+  });
+
+  contentEl.querySelectorAll('[data-tf-bool]').forEach((el) => {
+    el.addEventListener('change', () => {
+      T[el.dataset.tfBool] = el.checked;
+      if (T.tried) renderTrial();
+    });
+  });
+
+  contentEl.querySelectorAll('[data-tf-font]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.tfFont;
+      T.fonts = T.fonts.includes(val) ? T.fonts.filter((x) => x !== val) : T.fonts.concat([val]);
+      renderTrial();
+    });
+  });
+
+  const policyBtn = document.getElementById('trialOpenPolicyBtn');
+  if (policyBtn) {
+    policyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('policyModal').showModal();
+    });
+  }
+
+  document.getElementById('trialErrorBanner').hidden = !(T.tried && Object.keys(errs).length > 0);
+  document.getElementById('trialFootNote').hidden = T.step !== 2;
+
+  const actionsEl = document.getElementById('trialActions');
+  actionsEl.innerHTML = `
+    ${T.step > 0 ? '<button type="button" class="btn-outline" id="trialPrevBtn">Back</button>' : ''}
+    <button type="submit" class="btn-neon">${T.step < 2 ? 'Next' : 'Request trial fonts'}</button>
+  `;
+  const prevBtn = document.getElementById('trialPrevBtn');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      T.step = Math.max(0, T.step - 1);
+      T.tried = false;
+      renderTrial();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+/* ==========================================================================
+   FLOW ENTRY POINTS & HASH ROUTER
+   ========================================================================== */
+function seedSampleOrder(multi = false, withPromo = false) {
+  state.curFam = 'Schrifted Sans';
+  state.famOrder = multi ? ['Schrifted Sans', 'Ritam Sans'] : ['Schrifted Sans'];
+  state.deskOn = false;
+  state.lic = { desktop: 0, web: 1, app: 1, logo: 0 };
+  state.term = { desktop: 'perp', web: 'year', app: 'year' };
+  state.complete = false;
+  state.sel = idsOf('upright').concat(idsOf('italic'));
+  state.cart = multi
+    ? {
+        'Ritam Sans': {
+          sel: idsOf('upright').concat(idsOf('italic')),
+          complete: false,
+          lic: { desktop: 0, web: 1, app: 0, logo: 0 },
+          deskOn: false,
+          term: { desktop: 'perp', web: 'year', app: 'year' },
+        },
+      }
+    : {};
+  state.email = 'alex@northstudio.com';
+  state.licensee = 'North Studio Ltd';
+  state.promoApplied = withPromo ? 'NY2027' : '';
+  state.promoError = false;
+  document.getElementById('emailInput').value = state.email;
+  document.getElementById('ownerNameInput').value = state.licensee;
+}
+
+function applyFlowPreset(flow) {
+  ['quizModal', 'compareModal', 'policyModal'].forEach((id) => {
+    const dlg = document.getElementById(id);
+    if (dlg && dlg.open) dlg.close();
+  });
+
+  if (flow === 'catalog') {
+    state = createInitialState();
+    goScreen('catalog', { skipHash: true });
+    history.replaceState(null, '', '#catalog');
+    return true;
+  }
+  if (flow === 'catalog-cart') {
+    state = createInitialState();
+    seedSampleOrder(false, false);
+    goScreen('catalog', { skipHash: true });
+    history.replaceState(null, '', '#catalog-cart');
+    return true;
+  }
+  if (flow === 'font') {
+    state.fontPageFam = 'Schrifted Sans';
+    goScreen('font', { skipHash: true });
+    history.replaceState(null, '', '#font');
+    return true;
+  }
+  if (flow === 'trial') {
+    state.trial = createInitialState().trial;
+    goScreen('trial', { skipHash: true });
+    history.replaceState(null, '', '#trial');
+    return true;
+  }
+  if (flow === 'trial-company') {
+    state.trial = {
+      ...createInitialState().trial,
+      email: 'alex@northstudio.com',
+      name: 'Alex Novak',
+      country: 'Germany',
+      age: '18 or older',
+      holder: 'My studio or company',
+      company: 'North Studio Ltd',
+      role: 'Design or branding agency',
+    };
+    goScreen('trial', { skipHash: true });
+    history.replaceState(null, '', '#trial-company');
+    return true;
+  }
+  if (flow === 'trial-student') {
+    state.trial = {
+      ...createInitialState().trial,
+      email: 'maya@student.edu',
+      name: 'Maya Lind',
+      country: 'Germany',
+      age: '13–17 (student request)',
+      gfirst: 'Elena',
+      glast: 'Lind',
+      gemail: 'elena.lind@example.com',
+      role: 'Student',
+      school: 'UdK Berlin',
+    };
+    goScreen('trial', { skipHash: true });
+    history.replaceState(null, '', '#trial-student');
+    return true;
+  }
+  if (flow === 'trial-sent') {
+    state.trial = { ...createInitialState().trial, email: 'alex@northstudio.com', sent: true };
+    goScreen('trial', { skipHash: true });
+    history.replaceState(null, '', '#trial-sent');
+    return true;
+  }
+  if (flow === 'buy') {
+    state = createInitialState();
+    goScreen('buy', { skipHash: true });
+    history.replaceState(null, '', '#buy');
+    return true;
+  }
+  if (flow === 'buy-multi') {
+    state = createInitialState();
+    seedSampleOrder(true, false);
+    switchFam('Ritam Sans');
+    goScreen('buy', { skipHash: true });
+    history.replaceState(null, '', '#buy-multi');
+    return true;
+  }
+  if (flow === 'quiz') {
+    goScreen('buy', { skipHash: true });
+    history.replaceState(null, '', '#quiz');
+    state.qStep = 0;
+    renderQuiz();
+    document.getElementById('quizModal').showModal();
+    return true;
+  }
+  if (flow === 'compare') {
+    goScreen('buy', { skipHash: true });
+    history.replaceState(null, '', '#compare');
+    document.getElementById('compareModal').showModal();
+    return true;
+  }
+  if (flow === 'checkout') {
+    state = createInitialState();
+    seedSampleOrder(false, false);
+    goScreen('checkout', { skipHash: true });
+    history.replaceState(null, '', '#checkout');
+    return true;
+  }
+  if (flow === 'checkout-multi') {
+    state = createInitialState();
+    seedSampleOrder(true, true);
+    goScreen('checkout', { skipHash: true });
+    history.replaceState(null, '', '#checkout-multi');
+    return true;
+  }
+  if (flow === 'policy') {
+    if (getAllCalcs().length === 0) seedSampleOrder(false, false);
+    goScreen('checkout', { skipHash: true });
+    history.replaceState(null, '', '#policy');
+    document.getElementById('policyModal').showModal();
+    return true;
+  }
+  if (flow === 'stripe') {
+    if (getAllCalcs().length === 0) seedSampleOrder(false, false);
+    goScreen('stripe', { skipHash: true });
+    history.replaceState(null, '', '#stripe');
+    return true;
+  }
+  if (flow === 'done') {
+    if (getAllCalcs().length === 0) seedSampleOrder(true, true);
+    goScreen('done', { skipHash: true });
+    history.replaceState(null, '', '#done');
+    return true;
+  }
+  return false;
+}
+
+function applyHashRoute() {
+  const hash = (window.location.hash || '').replace(/^#/, '').trim();
+  if (!hash) return false;
+  return applyFlowPreset(hash);
+}
+
+function bindFlowSwitcher() {
+  const pill = document.getElementById('flowPillBtn');
+  const menu = document.getElementById('flowMenu');
+  const closeBtn = document.getElementById('flowMenuClose');
+
+  const closeMenu = () => {
+    menu.hidden = true;
+    pill.setAttribute('aria-expanded', 'false');
+  };
+
+  pill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = menu.hidden;
+    menu.hidden = !opening;
+    pill.setAttribute('aria-expanded', String(opening));
+  });
+
+  closeBtn.addEventListener('click', closeMenu);
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#flowSwitcher')) closeMenu();
+  });
+
+  menu.querySelectorAll('[data-flow]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFlowPreset(btn.dataset.flow);
+      closeMenu();
+    });
+  });
+}
