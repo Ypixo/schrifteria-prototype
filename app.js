@@ -2326,6 +2326,7 @@ function bindFlowSwitcher() {
   const pill = document.getElementById('flowPillBtn');
   const menu = document.getElementById('flowMenu');
   const closeBtn = document.getElementById('flowMenuClose');
+  if (!pill || !menu || !closeBtn) return;
 
   const closeMenu = () => {
     menu.hidden = true;
