@@ -1850,8 +1850,8 @@ function renderTrial() {
 
   if (T.sent) {
     document.getElementById('trialDoneSub').textContent = T.email
-      ? `We’ll email the trial fonts to ${T.email} within one business day.`
-      : 'We’ll email you the trial fonts within one business day.';
+      ? `We’ll email the trial fonts to ${T.email} within one business day`
+      : 'We’ll email you the trial fonts within one business day';
     document.getElementById('trialDoneToFontBtn').textContent = `Back to SFT ${state.fontPageFam}`;
     return;
   }
@@ -1861,12 +1861,14 @@ function renderTrial() {
   const minor = T.age === '13–17 (student request)';
   const company = adult && T.holder === 'My studio or company';
 
-  // Stepper
+  // Stepper (circled digits ① ② ③ + vector checkmark on done steps, matching Figma 682:4678)
   const stepNames = ['About you', 'Your project', 'Your typefaces'];
+  const circledNums = ['①', '②', '③'];
+  const checkSvg = '<svg width="11" height="8" viewBox="0 0 11 8" fill="none" aria-hidden="true"><path d="M1 4L4 7L10 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const stepperEl = document.getElementById('trialStepper');
   stepperEl.innerHTML = stepNames.map((label, i) => `
     <button type="button" class="trial-step-btn ${i === T.step ? 'is-active' : (i < T.step ? 'is-done' : '')}" ${i >= T.step ? 'disabled' : ''} data-tstep="${i}">
-      <span class="trial-step-num">${i < T.step ? '✓' : i + 1}</span>
+      <span class="trial-step-num">${i < T.step ? checkSvg : circledNums[i]}</span>
       <span class="trial-step-label">${label}</span>
     </button>
   `).join('');
@@ -1892,9 +1894,8 @@ function renderTrial() {
       <div class="trial-fields">
         <div class="trial-field">
           <label class="trial-label" for="tfEmail"><span class="trial-req">*</span> Email</label>
-          <span class="trial-help">For a company project, please use your work email.</span>
           <input id="tfEmail" type="email" class="text-input trial-input ${errs.email ? 'is-error' : ''}" data-tf="email" value="${T.email}" placeholder="you@example.com" />
-          ${errs.email ? `<span class="field-error">${errs.email}</span>` : ''}
+          ${errs.email ? `<span class="field-error">${errs.email}</span>` : '<span class="trial-help">For a company project, please use your work email</span>'}
         </div>
 
         <div class="trial-field">
@@ -1911,9 +1912,8 @@ function renderTrial() {
 
         <div class="trial-field">
           <label class="trial-label" for="tfAge"><span class="trial-req">*</span> Which age group are you in?</label>
-          <span class="trial-help">Trial requests are open to people 18 or older and to students aged 13–17 for noncommercial coursework or portfolio projects.</span>
           <select id="tfAge" class="trial-select ${errs.age ? 'is-error' : ''}" data-tf="age" data-tf-rerender="1">${optHtml(['18 or older', '13–17 (student request)'], T.age)}</select>
-          ${errs.age ? `<span class="field-error">${errs.age}</span>` : ''}
+          ${errs.age ? `<span class="field-error">${errs.age}</span>` : '<span class="trial-help">Trial requests are open to people 18 or older and to students aged 13–17 for noncommercial coursework or portfolio projects</span>'}
         </div>
 
         ${adult ? `
@@ -1945,9 +1945,8 @@ function renderTrial() {
           </div>
           <div class="trial-field">
             <label class="trial-label" for="tfGemail"><span class="trial-req">*</span> Parent or legal guardian’s email</label>
-            <span class="trial-help">We’ll contact your parent or legal guardian separately for their consent before sending the fonts.</span>
             <input id="tfGemail" type="email" class="text-input trial-input ${errs.gemail ? 'is-error' : ''}" data-tf="gemail" value="${T.gemail}" placeholder="guardian@example.com" />
-            ${errs.gemail ? `<span class="field-error">${errs.gemail}</span>` : ''}
+            ${errs.gemail ? `<span class="field-error">${errs.gemail}</span>` : '<span class="trial-help">We’ll contact your parent or legal guardian separately for their consent before sending the fonts</span>'}
           </div>
         ` : ''}
 
