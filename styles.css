@@ -2383,31 +2383,23 @@ a:focus-visible {
 }
 
 .trial-step-num {
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--gray-300);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 500;
+  color: inherit;
   flex-shrink: 0;
-}
-
-.trial-step-btn.is-active .trial-step-num {
-  background: var(--neon);
-  border-color: var(--black);
-  color: var(--black);
-}
-
-.trial-step-btn.is-done .trial-step-num {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--white);
 }
 
 .trial-step-label {
   font-size: 14px;
+  font-weight: 400;
+}
+
+.trial-step-btn.is-active .trial-step-label,
+.trial-step-btn.is-done .trial-step-label {
   font-weight: 600;
 }
 
@@ -2420,7 +2412,7 @@ a:focus-visible {
 .trial-fields {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .trial-field {
@@ -2430,20 +2422,19 @@ a:focus-visible {
 }
 
 .trial-label {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--black);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-600);
 }
 
 .trial-req {
-  color: #C43D32;
+  color: inherit;
 }
 
 .trial-help {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--gray-600);
-  line-height: 1.45;
-  margin-top: -2px;
+  line-height: 1.35;
 }
 
 .trial-select {
